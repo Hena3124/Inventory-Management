@@ -1,36 +1,32 @@
-This is a [Next.js](https://nextjs.org/) project bootstrapped with [`create-next-app`](https://github.com/vercel/next.js/tree/canary/packages/create-next-app).
+# Inventory Management
 
-## Getting Started
+A small inventory tracker built with **Next.js 14**, **React**, **Material UI** and **Firebase Firestore**.
 
-First, run the development server:
+## What it does
+
+- **Add an item** by name from a modal form. If the item already exists, its quantity goes up by one; otherwise it is created with a quantity of 1.
+- **Add / Remove buttons** on each row change the quantity by one. When an item's quantity reaches zero, its document is deleted.
+- **Stays in sync with the database:** every change is written to the `inventory` collection in Firestore, and the list is re-read from Firestore afterwards, so what you see matches what is stored.
+
+All of the app logic is in [`app/page.js`](app/page.js); the Firestore connection is in [`firebase.js`](firebase.js).
+
+## Run it locally
 
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3002) with your browser to see the result.
+Then open [http://localhost:3000](http://localhost:3000).
 
-You can start editing the page by modifying `app/page.js`. The page auto-updates as you edit the file.
+To use your own database, create a Firebase project with Firestore enabled and replace the config in `firebase.js` with your project's web config.
 
-This project uses [`next/font`](https://nextjs.org/docs/basic-features/font-optimization) to automatically optimize and load Inter, a custom Google Font.
+## Stack
 
-## Learn More
+Next.js 14 (App Router) · React 18 · Material UI 5 · Firebase Firestore · Tailwind CSS
 
-To learn more about Next.js, take a look at the following resources:
+## Limitations
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js/) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/deployment) for more details.
+- No sign-in: anyone using the same Firebase project shares one inventory.
+- Item names are used as document IDs, so names must be unique.
+- No automated tests yet.
